@@ -317,6 +317,7 @@ func CommonStorageInitialization(ctx context.Context, params *StorageInitializer
 			}
 
 			initContainer = utils.CreateInitContainerWithConfig(params.Config, initContainerArgs)
+			initContainer.VolumeMounts = []corev1.VolumeMount{}
 
 			// Append the init container to the pod spec
 			params.PodSpec.InitContainers = append(params.PodSpec.InitContainers, *initContainer)
